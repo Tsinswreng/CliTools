@@ -1,6 +1,9 @@
 //version="2026_1019_105609"
-#r "nuget: Tsinswreng.CsSh, 0.3.0-alpha"
-#nullable enable
+// 改寫為 .NET 10 file-based app：#r 換成 #:package、dotnet-script 的 Args 換成 args。
+// 腳本用不到 AOT 發布，關掉以免 restore 拉 ILCompiler 報 NU1903 漏洞警告。
+#:package Tsinswreng.CsSh@0.3.0-alpha
+//#:property PublishAot=false
+//#nullable enable
 using System.Linq;
 using System.Threading;
 using Tsinswreng.CsSh;
@@ -54,9 +57,9 @@ async Task SyncOneSkill(string SkillName, CT Ct){
 }
 
 await Mkdir(SkillsRepoDir, Ct);
-if(Args.Count >= 1){
+if(args.Length >= 1){
 	// Single skill mode
-	await SyncOneSkill(Args[0], Ct);
+	await SyncOneSkill(args[0], Ct);
 }else{
 	// All skills mode: every tsinswreng-* directory under .Tsinswreng/Skills/
 	// counts, including empty ones that were never cloned (SyncOneSkill will
