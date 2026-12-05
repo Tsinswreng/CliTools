@@ -1,0 +1,90 @@
+PS E:\_code\Magnitree> dotnet-script .\SyncSkills.csx
+[pull] tsinswreng-adb
+[pull] tsinswreng-ai-memory
+[pull] tsinswreng-avalonia
+[pull] tsinswreng-avln-dsl
+[pull] tsinswreng-common-code-review
+[pull] tsinswreng-concept-chain[pull] tsinswreng-core-rules
+[pull] tsinswreng-csharp
+[pull] tsinswreng-csharp-code-doc
+[pull] tsinswreng-csharp-doc-attr
+[pull] tsinswreng-cssh
+[pull] tsinswreng-cstreetest
+[pull] tsinswreng-design-before-coding
+[pull] tsinswreng-elucidate
+[pull] tsinswreng-git
+[pull] tsinswreng-markdown
+[pull] tsinswreng-proposal-clarity
+[pull] tsinswreng-requirements-analysis
+[pull] tsinswreng-separate-decl-and-impl
+[pull] tsinswreng-stop-on-doubt[pull] tsinswreng-typst
+[pull] tsinswreng-write-commentAlready up to date.
+error: Your local changes to the following files would be overwritten by merge:
+        tsinswreng-csharp/SKILL.typ
+Please commit your changes or stash them before you merge.
+Aborting
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-ai-memory/tsinswreng-ai-memory -> E:/_code/Magnitree/.agents/skills/tsinswreng-ai-memory
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-core-rules/tsinswreng-core-rules -> E:/_code/Magnitree/.agents/skills/tsinswreng-core-rules
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-concept-chain/tsinswreng-concept-chain -> E:/_code/Magnitree/.agents/skills/tsinswreng-concept-chain
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-adb/tsinswreng-adb -> E:/_code/Magnitree/.agents/skills/tsinswreng-adb
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-csharp-code-doc/tsinswreng-csharp-code-doc -> E:/_code/Magnitree/.agents/skills/tsinswreng-csharp-code-doc
+Updating 4bf3b2c..638feb0
+[warn] pull failed for tsinswreng-csharp, continuing...
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-csharp/tsinswreng-csharp -> E:/_code/Magnitree/.agents/skills/tsinswreng-csharp
+Already up to date.
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-common-code-review/tsinswreng-common-code-review -> E:/_code/Magnitree/.agents/skills/tsinswreng-common-code-review
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-cssh/tsinswreng-cssh -> E:/_code/Magnitree/.agents/skills/tsinswreng-cssh
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-cstreetest/tsinswreng-cstreetest -> E:/_code/Magnitree/.agents/skills/tsinswreng-cstreetest
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-avalonia/tsinswreng-avalonia -> E:/_code/Magnitree/.agents/skills/tsinswreng-avalonia
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-elucidate/tsinswreng-elucidate -> E:/_code/Magnitree/.agents/skills/tsinswreng-elucidate
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-avln-dsl/tsinswreng-avln-dsl -> E:/_code/Magnitree/.agents/skills/tsinswreng-avln-dsl
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-csharp-doc-attr/tsinswreng-csharp-doc-attr -> E:/_code/Magnitree/.agents/skills/tsinswreng-csharp-doc-attr
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-typst/tsinswreng-typst -> E:/_code/Magnitree/.agents/skills/tsinswreng-typst
+Already up to date.
+Already up to date.
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-requirements-analysis/tsinswreng-requirements-analysis -> E:/_code/Magnitree/.agents/skills/tsinswreng-requirements-analysis
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-git/tsinswreng-git -> E:/_code/Magnitree/.agents/skills/tsinswreng-git
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-markdown/tsinswreng-markdown -> E:/_code/Magnitree/.agents/skills/tsinswreng-markdown
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-design-before-coding/tsinswreng-design-before-coding -> E:/_code/Magnitree/.agents/skills/tsinswreng-design-before-coding
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-write-comment/tsinswreng-write-comment -> E:/_code/Magnitree/.agents/skills/tsinswreng-write-comment
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-separate-decl-and-impl/tsinswreng-separate-decl-and-impl -> E:/_code/Magnitree/.agents/skills/tsinswreng-separate-decl-and-impl
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-proposal-clarity/tsinswreng-proposal-clarity -> E:/_code/Magnitree/.agents/skills/tsinswreng-proposal-clarity
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-stop-on-doubt/tsinswreng-stop-on-doubt -> E:/_code/Magnitree/.agents/skills/tsinswreng-stop-on-doubt
+[done]
+PS E:\_code\Magnitree> dotnet-script .\SyncSkills.csx csharp
+[pull] https://github.com/Tsinswreng/skill-csharp.git
+error: Your local changes to the following files would be overwritten by merge:
+        tsinswreng-csharp/SKILL.typ
+Please commit your changes or stash them before you merge.
+Aborting
+Updating 4bf3b2c..638feb0
+Tsinswreng.CsSh.CommandFailedException: Command failed with exit code 1.
+   at Tsinswreng.CsSh.Command.Out(Content Stdout, Content Stderr, CancellationToken Ct)
+   at Tsinswreng.CsSh.Sh.Exe(String FileName, IList`1 Args, CommandOptions Options, CancellationToken Ct)
+   at Tsinswreng.CsSh.Sh.Exe(String FileName, IList`1 Args, CommandOptions Options, CancellationToken Ct)
+   at Submission#0.<SyncOneSkill>d__7.MoveNext() in E:\_code\Magnitree\SyncSkills.csx:line 22--- End of stack trace from previous location ---
+   at Submission#0.<<Initialize>>d__0.MoveNext() in E:\_code\Magnitree\SyncSkills.csx:line 67--- End of stack trace from previous location ---
+   at Dotnet.Script.Core.ScriptRunner.Execute[TReturn](StringdllPath, IEnumerable`1 commandLineArgs) in C:\Users\runneradmin\AppData\Local\Temp\tmp2rn44p\Dotnet.Script.Core\ScriptRunner.cs:line 133
+PS E:\_code\Magnitree> dotnet-script .\SyncSkills.csx csharp
+[pull] https://github.com/Tsinswreng/skill-csharp.git
+Already up to date.
+[sync] E:/_code/Magnitree/.Tsinswreng/Skills/tsinswreng-csharp/tsinswreng-csharp
+[done]
+PS E:\_code\Magnitree> 
