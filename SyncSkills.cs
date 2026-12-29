@@ -6,8 +6,8 @@
 //   不帶 -r：只輸出失敗（哪個 skill、哪一步、什麼原因），成功完全靜默。
 //   帶 -r：原始輸出模式。git 的輸出直接寫終端、不捕獲不過濾，保留舊腳本那套
 //          [pull]/[clone]/[sync]/[warn] 進度行，結尾只打 [done]。
-#:package Tsinswreng.CsSh@0.3.0-alpha
-//#:property PublishAot=false
+#:package Tsinswreng.CsSh@0.4.0-alpha.2
+#:property PublishAot=false
 //#nullable enable
 using System.Collections.Concurrent;
 using System.Linq;
@@ -18,7 +18,7 @@ using CT = System.Threading.CancellationToken;
 
 var CtSource = new CancellationTokenSource();
 var Ct = CtSource.Token;
-var ScriptDir = CsxDir();
+var ScriptDir = GetCallerDir();
 var SkillsRepoDir = ScriptDir/".Tsinswreng/Skills";
 var AgentsSkillsDir = ScriptDir/".agents/skills";
 Pth GithubBaseUrl = "https://github.com/Tsinswreng";
@@ -39,9 +39,10 @@ if(UnknownOption is not null){
 var Failures = new ConcurrentBag<SkillFailure>();
 
 // 命令輸出的非空行（去掉 CRLF 的 \r）；stderr 在前、stdout 在後。
-IReadOnlyList<string> NonEmptyLines(CommandTextResult Res){
-	var Lines = new List<string>();
-	foreach(var Text in new[]{Res.Stderr, Res.Stdout}){
+IReadOnlyList<string> NonEmptyLines(ResCmdText Res){
+	List<string> Lines = [];
+	string[] Texts = [Res.Stderr, Res.Stdout];
+	foreach(var Text in Texts){
 		foreach(var Raw in Text.Split('\n')){
 			var Line = Raw.Trim();
 			if(Line.Length > 0){
@@ -64,7 +65,7 @@ string JoinPreview(IReadOnlyList<string> Items){
 // 從 git 輸出挑最能說明失敗的內容：衝突取 CONFLICT 行，其次是 fatal/error 行，
 // 都沒有時退回第一條非空行、再退回退出碼。
 // 只看第一行是不行的：衝突時第一行往往是「Auto-merging xxx」，看起來像成功。
-string GitReason(CommandTextResult Res){
+string GitReason(ResCmdText Res){
 	var Lines = NonEmptyLines(Res);
 	var Conflicts = Lines.Where(Line => Line.Contains("CONFLICT")).ToList();
 	if(Conflicts.Count > 0){
@@ -84,8 +85,8 @@ string GitReason(CommandTextResult Res){
 // 有未合併檔案就代表樹裡帶著 <<<<<<< 之類的衝突標記，這種內容絕不能複製進
 // .agents/skills；查詢失敗時回空清單，等同「沒偵測到衝突」。
 async Task<IReadOnlyList<string>> UnmergedFiles(Pth RepoDir, CT Ct){
-	var Res = await TryCmd("git",["-C", RepoDir, "diff", "--name-only", "--diff-filter=U"], Ct).Text(Ct);
-	if(!Res.Exit.IsSuccess){
+	var Res = await Cmd("git", ["-C", RepoDir, "diff", "--name-only", "--diff-filter=U"], new(Ct: Ct, ThrowOnNonZeroExit: false)).Text(Ct);
+	if(Res.Exit.IsNonZeroExit){
 		return [];
 	}
 	return NonEmptyLines(Res);
@@ -93,12 +94,12 @@ async Task<IReadOnlyList<string>> UnmergedFiles(Pth RepoDir, CT Ct){
 
 // 執行 git：-r 時不捕獲，子進程直接把輸出寫到終端（等同手動跑）；
 // 正常模式捕獲整份輸出，只在失敗時拿來彙報。
-async Task<CommandTextResult> RunGit(IList<string> GitArgs, CT Ct){
+async Task<ResCmdText> RunGit(IReadOnlyList<string> GitArgs, CT Ct){
 	if(RawMode){
-		var Exit = await TryExe("git", GitArgs, Ct);
+		var Exit = await Cmd("git", GitArgs, new(Ct: Ct, ThrowOnNonZeroExit: false)).Run(Ct);
 		return new("", "", Exit);
 	}
-	return await TryCmd("git", GitArgs, Ct).Text(Ct);
+	return await Cmd("git", GitArgs, new(Ct: Ct, ThrowOnNonZeroExit: false)).Text(Ct);
 }
 
 // 失敗的統一出口：-r 時照舊打一行 warn（原始輸出模式下訊息已經直接進終端了），
@@ -131,7 +132,7 @@ async Task SyncOneSkill(string SkillName, CT Ct){
 				Echo("[pull] "+RepoName);
 			}
 			var Pull = await RunGit(["-C", RepoDir, "pull"], Ct);
-			if(!Pull.Exit.IsSuccess){
+			if(Pull.Exit.IsNonZeroExit){
 				// 衝突會把工作樹留在未合併狀態；直接判這個 skill 失敗並跳過複製，
 				// 否則衝突標記會被當成 skill 內容複製進 .agents/skills。
 				var Unmerged = await UnmergedFiles(RepoDir, Ct);
@@ -157,7 +158,7 @@ async Task SyncOneSkill(string SkillName, CT Ct){
 				Echo("[clone] "+RepoName);
 			}
 			var Clone = await RunGit(["clone", RepoUrl, RepoDir], Ct);
-			if(!Clone.Exit.IsSuccess){
+			if(Clone.Exit.IsNonZeroExit){
 				Fail(
 					SkillName, "clone",
 					$"[warn] clone failed for {RepoUrl}, continuing...",

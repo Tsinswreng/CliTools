@@ -1,5 +1,5 @@
 #!/usr/bin/env dotnet
-#:package Tsinswreng.CsSh@0.3.0-alpha
+#:package Tsinswreng.CsSh@0.4.0-alpha.2
 #:property PublishAot=false
 
 using System.Diagnostics;
@@ -21,8 +21,8 @@ try{
 /// 建置指定 TswgCsApp 產品，並部署到指定安裝根目錄。
 static async Task Run(string[] Args, CT Ct){
 	var Opts = ParseArgs(Args);
-	var ProductRoot = FullPath((Pth)Opts["--product-root"]);
-	var InstallRoot = FullPath((Pth)Opts["--install-root"]);
+	var ProductRoot = FullPath(Opts["--product-root"]);
+	var InstallRoot = FullPath(Opts["--install-root"]);
 	if(!IsDir(ProductRoot)){
 		throw new DirectoryNotFoundException($"產品源碼目錄不存在：{ProductRoot}");
 	}
@@ -40,8 +40,8 @@ static async Task Run(string[] Args, CT Ct){
 	// 建置前先確認程式已關閉，免得長時間建置後才被執行中的實例擋住。
 	EnsureNotRunning(ExeName);
 
-	await Exe("dotnet", ["run", "--project", Scripts, "--", "StampBuildInfo"], Ct);
-	await Exe("dotnet", ["run", "--project", Scripts, "--", "Pack", "win"], Ct);
+	await Cmd("dotnet", ["run", "--project", Scripts, "--", "StampBuildInfo"]).Run(Ct);
+	await Cmd("dotnet", ["run", "--project", Scripts, "--", "Pack", "win"]).Run(Ct);
 	var BuildTime = DateTimeOffset.Now;
 
 	var ManifestPath = ProductRoot/"proj"/"manifest.json";
@@ -70,24 +70,24 @@ static async Task Run(string[] Args, CT Ct){
 	EnsureNotRunning(ExeName);
 	var App = InstallRoot/"app";
 	var Old = Current(InstallRoot, App);
-	if(Old != null && !IsFile((Pth)Old/ExeName)){
+	if(Old != null && !IsFile(Old/ExeName)){
 		throw new IOException($"app 指向的目錄缺少入口程式：{Old}");
 	}
 
 	await Mkdir(Output, Ct);
-	await Exe("tar", ["-xzf", Tar, "-C", (string)Output, "--strip-components=1"], Ct);
+	await Cmd("tar", ["-xzf", Tar, "-C", Output, "--strip-components=1"]).Run(Ct);
 	if(!IsFile(Output/ExeName)){
 		throw new FileNotFoundException($"產物中缺少入口程式：{ExeName}");
 	}
 
 	// 先把舊版本的用戶資料搬到新版本，再切換入口；首次沒有舊版本時建立空 Data。
 	if(Old != null){
-		CopyData((Pth)Old/"Data", Output/"Data");
+		CopyData(Old/"Data", Output/"Data");
 	}else{
 		await Mkdir(Output/"Data", Ct);
 		Echo("首次建立 app，不自動選擇歷史目錄；舊版資料需手動遷入 Data。");
 	}
-	Switch(App, InstallRoot/"app.next", InstallRoot/"app.previous", Output, Old);
+	await Switch(App, InstallRoot/"app.next", InstallRoot/"app.previous", Output, Old, Ct);
 	Echo($"已部署：{Output}");
 	Echo($"代碼時間：{CommittedAtRaw}");
 	Echo($"構建時間：{BuildTime:yyyy-MM-dd'T'HH:mm:ss.fffzzz}");
@@ -160,11 +160,11 @@ static void CopyData(Pth Source, Pth Dest){
 }
 
 /// 先建立新聯接，再改名。切換失敗就復原舊聯接，永不遞迴刪除版本目錄。
-static void Switch(Pth App, Pth Next, Pth Backup, Pth Output, string? Old){
+static async Task Switch(Pth App, Pth Next, Pth Backup, Pth Output, string? Old, CT Ct){
 	if(Exists(Backup) || Exists(Next)){
 		throw new IOException($"上次切換未完成，請先檢查 {Backup} 和 {Next}");
 	}
-	Exe("cmd.exe", ["/d", "/c", "mklink", "/J", Path.GetFullPath(Next), Path.GetFullPath(Output)]);
+	await Cmd("cmd.exe", ["/d", "/c", "mklink", "/J", Path.GetFullPath(Next), Path.GetFullPath(Output)]).Run(Ct);
 	if(Old != null){
 		Directory.Move(App, Backup);
 	}
